@@ -1401,6 +1401,27 @@ Fangzhou Yu
 
   <p class="date">30 November 2026</p>
 </section>
+<section id="motivation" class="slide level2">
+<h2>From 2SLS to machine-learned instruments</h2>
+<ul>
+<li>IV designs often have <strong>many instruments</strong> <span class="math inline">\(Z\)</span> and <strong>rich controls</strong> <span class="math inline">\(W\)</span>
+<ul>
+<li>quarter-of-birth interactions <span class="citation" data-cites="angrist1991does">(<a href="#/references">Angrist and Krueger 1991</a>)</span>, judge leniency, shift-share</li>
+</ul></li>
+<li><strong>Linear 2SLS</strong>
+<ul>
+<li>Controls: linear in <span class="math inline">\(W\)</span></li>
+<li>Instruments: linear first stage in <span class="math inline">\(Z\)</span></li>
+<li>Linear controls can break the LATE interpretation <span class="citation" data-cites="blandhol2026tsls">(<a href="#/references">Blandhol et al. 2026</a>)</span></li>
+</ul></li>
+<li><strong>Machine-learned IV</strong>
+<ul>
+<li>Controls: learn <span class="math inline">\(\E[\,\cdot\mid W]\)</span> and partial it out</li>
+<li>Instruments: pool <span class="math inline">\(Z\)</span> into one predicted treatment</li>
+<li>Results in <strong>partially linear IV</strong> model with a machine-learned IV</li>
+</ul></li>
+</ul>
+</section>
 <section id="dml-pliv" class="slide level2">
 <h2>Partially Linear IV</h2>
 <div class="definition">
@@ -1410,10 +1431,10 @@ Fangzhou Yu
 <p><span class="math display">\[Y=\beta X+f_0(W)+u,\qquad \E[u\mid Z,W]=0.\]</span></p>
 </div>
 <ul>
-<li><strong>Partial out</strong> <span class="math inline">\(W\)</span>: <span class="math inline">\(\widetilde A=A-\E[A\mid W]\)</span>,
+<li><strong>Partial out</strong> <span class="math inline">\(W\)</span>: <span class="math inline">\(\widetilde Y=Y-\E[Y\mid W]\)</span>, same for <span class="math inline">\(\widetilde X,\widetilde Z\)</span>
 <ul>
 <li>conditional means learned by ML.</li>
-<li>case of one instrument <span class="math inline">\(Z\)</span>:</li>
+<li>theory for one instrument <span class="math inline">\(Z\)</span>:</li>
 </ul></li>
 </ul>
 <p><span class="math display">\[\beta=\frac{\E[\widetilde Y\widetilde Z]}{\E[\widetilde X\widetilde Z]}\]</span></p>
@@ -1430,12 +1451,12 @@ Fangzhou Yu
 <p>Definition <em>(Target and naive DML score)</em></p>
 </div>
 <p><span class="math display">\[\begin{aligned}
-\beta_0&amp;:=\frac{\E[\widetilde YV]}{\E[\widetilde XV]},\qquad J_0=\E[V^2]&gt;0,\\[4pt]
+\beta_0&amp;:=\frac{\E[\widetilde YV]}{\E[\widetilde XV]},\qquad \E[\widetilde XV]=\E[V^2]&gt;0,\\[4pt]
 \psi_{\mathrm{naive}}(\beta)&amp;=\big[Y-l_Y-\beta(X-m_X)\big]\big(g_X-m_X\big),\qquad \E\big[\psi_{\mathrm{naive}}(\beta_0)\big]=0.
 \end{aligned}\]</span></p>
 </div>
 <ul>
-<li><strong>Why <span class="math inline">\(V\)</span>:</strong> optimal IV under homoskedasticity and constant coefficients <span class="citation" data-cites="chamberlain1987asymptotic">(<a href="#/references">Chamberlain 1987</a>)</span></li>
+<li><span class="math inline">\(V\)</span> is the <strong>optimal IV</strong> under homoskedasticity and constant coefficients <span class="citation" data-cites="chamberlain1987asymptotic">(<a href="#/references">Chamberlain 1987</a>)</span></li>
 <li><strong>Available in software:</strong>
 <ul>
 <li><span class="software-line"><strong>Stata:</strong> <a href="https://statalasso.github.io/docs/ddml/help/"><code>ddml init fiv</code></a>; <strong>R:</strong> <a href="https://docs.doubleml.org/r/stable/reference/DoubleMLPLIV.html"><code>DoubleMLPLIV$new(partialZ=TRUE)</code></a>; <strong>Python:</strong> <a href="https://github.com/DoubleML/doubleml-for-py/blob/4e51b3ebb8784fb77c3902b0d3c504b46e53149f/doubleml/plm/pliv.py#L171-L186"><code>DoubleMLPLIV._partialXZ()</code></a></span></li>
@@ -1466,21 +1487,21 @@ Fangzhou Yu
 <p>With <span class="math inline">\(U=Y-l_Y-\beta_0(X-m_X)\)</span> and <span class="math inline">\(\mathcal H:=\E[U\mid Z,W]\)</span>, for any <span class="math inline">\(h(Z,W)\)</span>, <span class="math display">\[\left.\frac{d}{dt}\E\big[\psi_{\mathrm{naive}}(\beta_0;g_X+th)\big]\right|_{t=0}=\E[Uh]=\E[\mathcal Hh].\]</span></p>
 </div>
 <ul>
-<li><strong>In <span class="math inline">\((l_Y,m_X)\)</span>:</strong> orthogonal, whatever the heterogeneity</li>
-<li>Constant effect implies <span class="math inline">\(\mathcal H=0\)</span>. Heterogeneity across <span class="math inline">\(W\)</span> or selection on gains can make <span class="math inline">\(\mathcal H\ne0\)</span></li>
-<li><span class="alert">Once <span class="math inline">\(\mathcal H\ne0\)</span>, orthogonality in <span class="math inline">\(g\)</span> fails</span></li>
+<li>Constant effect implies <span class="math inline">\(\mathcal H=0\)</span></li>
+<li>Heterogeneity across <span class="math inline">\(W\)</span> or selection on gains can make <span class="math inline">\(\mathcal H\ne0\)</span></li>
+<li><span class="alert"><span class="math inline">\(\mathcal H\ne0\)</span> makes orthogonality in <span class="math inline">\(g\)</span> fail</span></li>
 </ul>
 <p><a href="#/h-decomposition" class="nav-btn">Sources of <span class="math inline">\(\mathcal H\)</span></a></p>
 </section>
 <section id="one-object" class="slide level2">
-<h2>Two problems, one object</h2>
-<p>For any signal <span class="math inline">\(g(Z,W)\)</span>:</p>
+<h2>Two problems are connected</h2>
+<p>For any measurable signal <span class="math inline">\(g(Z,W)\)</span>:</p>
 <p><span class="math display">\[\beta_{IV}(g)=\E[\widetilde Y\widetilde g]/\E[\widetilde X\widetilde g],\quad\text{so}\quad\beta_0=\beta_{IV}(g_X).\]</span></p>
 <div class="theorem">
 <div class="theorem-title">
 <p>Theorem 2<span class="theorem-part">(i)</span> <em>(Exact target drift)</em></p>
 </div>
-<p>Given <span class="math inline">\(J_0&gt;0\)</span>, for any <span class="math inline">\(h(Z,W)\)</span> with <span class="math inline">\(J_0+\E[Vh]\ne0\)</span>, <span class="math display">\[\beta_{IV}(g_X+h)-\beta_0=\frac{\E[\mathcal Hh]}{J_0+\E[Vh]},
+<p>With <span class="math inline">\(J_0:=\E[V^2]&gt;0\)</span>, for any <span class="math inline">\(h(Z,W)\)</span> with <span class="math inline">\(J_0+\E[Vh]\ne0\)</span>, <span class="math display">\[\beta_{IV}(g_X+h)-\beta_0=\frac{\E[\mathcal Hh]}{J_0+\E[Vh]},
 \qquad\text{so}\qquad
 \left.\frac{d}{dt}\beta_{IV}(g_X+th)\right|_{t=0}=J_0^{-1}\,\underbracket{\E[\mathcal Hh]}_{\mathclap{\class{alert}{\text{Neyman derivative in }g}}}\]</span></p>
 </div>
