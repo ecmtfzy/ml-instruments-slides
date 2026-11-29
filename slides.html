@@ -586,7 +586,8 @@ margin-left: 3px;
 .reveal .section-olive li { margin-bottom: .65em; }
 .reveal .section-olive .muted { color: rgba(255,255,255,.55) !important; }
 .reveal .section-olive .muted * { color: inherit !important; }
-.reveal:has(section.present[data-visibility="uncounted"]) .slide-number { display: none !important; }
+
+.reveal:has(section.present[data-visibility="uncounted"]) .slide-number:not(.slide-number-pdf) { display: none !important; }
 .reveal .slide-menu-button { display: none !important; }
 .reveal .nowrap { white-space: nowrap; }
 .reveal .references-list { font-size: .78em; line-height: 1.35; }
