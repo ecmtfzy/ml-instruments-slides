@@ -1399,7 +1399,13 @@ src: url("data:font/ttf;base64,AAEAAAARAQAABAAQQkFTRVT/bgMAAAHYAAAARkdERUasYav/A
 <div class="quarto-title-author-name">
 Fangzhou Yu 
 </div>
-</div>
+        <p class="quarto-title-affiliation">
+            University of Sydney
+          </p>
+        <p class="quarto-title-affiliation">
+            joining University of Auckland in 2027
+          </p>
+    </div>
 </div>
 
   <p class="date">30 November 2026</p>
@@ -1691,7 +1697,7 @@ Fangzhou Yu
 </section>
 <section id="rates" class="slide level2">
 <h2>Rate conditions</h2>
-<p>Cross-fitting: <span class="math inline">\(\widehat\eta_k\)</span> is fitted without fold <span class="math inline">\(k\)</span>, for <span class="math inline">\(\eta=(l_Y,m_X,q_Y,g_X)\)</span> with <span class="math inline">\(q_Y=\E[Y\mid Z,W]\)</span>.<br>
+<p>Cross-fitting: <span class="math inline">\(\widehat\eta_k\)</span> is fitted without fold <span class="math inline">\(k\)</span>, for the naive score’s nuisances <span class="math inline">\(\eta=(l_Y,m_X,g_X)\)</span>.<br>
 Fold <span class="math inline">\(k\)</span>’s errors: <span class="math inline">\(\rho_{j,k}=\|\widehat\eta_{j,k}-\eta_{0,j}\|_2\)</span> for each nuisance <span class="math inline">\(j\)</span>.</p>
 <div class="assumption">
 <div class="theorem-title">
@@ -1706,13 +1712,12 @@ Fold <span class="math inline">\(k\)</span>’s errors: <span class="math inline
 <p><span class="math display">\[\begin{aligned}
 \text{(i)}&amp;\quad\max_{j,k}\rho_{j,k}=o_p(1),\\[2pt]
 \text{(ii)}&amp;\quad\max_k\big(\rho_{m,k}^2+\rho_{g,k}^2\big)=o_p(N^{-1/2}),\quad
-\max_k(\rho_{l,k}+\rho_{q,k})(\rho_{m,k}+\rho_{g,k})=o_p(N^{-1/2}).
+\max_k\rho_{l,k}(\rho_{m,k}+\rho_{g,k})=o_p(N^{-1/2}).
 \end{aligned}\]</span></p>
 </div>
 <ul>
-<li>Implied by all four nuisances at <span class="math inline">\(o_p(N^{-1/4})\)</span>, attainable by common machine learners</li>
-<li><span class="math inline">\(\widehat m,\widehat g\)</span> need <span class="math inline">\(o_p(N^{-1/4})\)</span>, and faster <span class="math inline">\(\widehat m,\widehat g\)</span> allow slower <span class="math inline">\(\widehat l,\widehat q\)</span></li>
-<li>Naive DML fits no <span class="math inline">\(\widehat q\)</span> (set <span class="math inline">\(\rho_{q,k}=0\)</span>); <span class="math inline">\(q_Y\)</span> enters only with the CRC score</li>
+<li>Implied by all three nuisances at <span class="math inline">\(o_p(N^{-1/4})\)</span>, attainable by common machine learners</li>
+<li><span class="math inline">\(\widehat m,\widehat g\)</span> need <span class="math inline">\(o_p(N^{-1/4})\)</span>, and faster <span class="math inline">\(\widehat m,\widehat g\)</span> allow a slower <span class="math inline">\(\widehat l\)</span></li>
 </ul>
 </section>
 <section id="moving-target" class="slide level2">
@@ -1764,11 +1769,12 @@ Fold <span class="math inline">\(k\)</span>’s errors: <span class="math inline
 \widehat\psi_Y&amp;=(Y-\widehat l)(\widehat g-\widehat m)+(X-\widehat g)(\widehat q-\widehat l),\\
 \widehat\psi_X&amp;=(X-\widehat m)^2-(X-\widehat g)^2.
 \end{aligned}\]</span></p>
+<p><strong>Extra nuisance:</strong> fit <span class="math inline">\(\widehat q\)</span> for <span class="math inline">\(q_Y\)</span>; Assumption 8 then holds with <span class="math inline">\(\rho_{l,k}+\rho_{q,k}\)</span> in place of <span class="math inline">\(\rho_{l,k}\)</span>.</p>
 <div class="theorem">
 <div class="theorem-title">
 <p>Theorem 3<span class="theorem-part">(ii–iii)</span> <em>(Fixed-target inference and efficiency)</em></p>
 </div>
-<p>Under Assumptions 1–2 and 7–8, with <span class="math inline">\(\Omega_0&gt;0\)</span> for the interval, the <strong>cross-fitted</strong> <span class="math inline">\(\widehat\beta_{\mathrm{CRC}}\)</span> satisfies <span class="math display">\[\sqrt N(\widehat\beta_{\mathrm{CRC}}-\beta_0)
+<p>Under Assumptions 1–2 and 7–8 with <span class="math inline">\(\widehat q\)</span>, and <span class="math inline">\(\Omega_0&gt;0\)</span> for the interval, the <strong>cross-fitted</strong> <span class="math inline">\(\widehat\beta_{\mathrm{CRC}}\)</span> satisfies <span class="math display">\[\sqrt N(\widehat\beta_{\mathrm{CRC}}-\beta_0)
 \xrightarrow{d}\mathcal N(0,J_0^{-2}\Omega_0),\qquad
 \Omega_0=\E[\psi_{\mathrm{CRC}}^2].\]</span></p>
 </div>
@@ -1805,14 +1811,11 @@ T_N\xrightarrow{d}\mathcal N(0,1) &amp; \text{if }\sqrt N(\beta_N^*-\beta_0)\xri
 |T_N|\xrightarrow{p}\infty &amp; \text{if }\sqrt N|\beta_N^*-\beta_0|\xrightarrow{p}\infty.
 \end{cases}\]</span></p>
 </div>
-<ul>
-<li><span class="math inline">\(|T_N|&gt;1.96\)</span>: a warning, not proof; a small <span class="math inline">\(|T_N|\)</span> is not a certificate for the naive SE</li>
-</ul>
 <p><a href="#/diagnostic-details" class="nav-btn">Diagnostic details</a> <a href="#/se-channel" class="nav-btn">Why agreement is no certificate</a></p>
 </section>
 <section id="score-inversion" class="slide level2">
 <h2>AR-type CI</h2>
-<p><span class="math inline">\(\widehat\beta_{\mathrm{CRC}}\)</span> divides by <span class="math inline">\(S_X=\frac1N\sum_i\widehat\psi_{X,i}\)</span>, near zero when <span class="math inline">\(J_0\)</span> is small. Test each <span class="math inline">\(\beta\)</span> instead:</p>
+<p><span class="math inline">\(\widehat\beta_{\mathrm{CRC}}\)</span> divides by <span class="math inline">\(S_X=\frac1N\sum_i\widehat\psi_{X,i}\)</span>, near zero when <span class="math inline">\(J_0\)</span> is small. Test <span class="math inline">\(\beta\)</span> instead:</p>
 <div class="proposition">
 <div class="theorem-title">
 <p>Proposition 6 <em>(Validity with weak signal)</em></p>
