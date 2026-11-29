@@ -442,7 +442,6 @@
   <meta name="generator" content="quarto-1.6.40">
 
   <meta name="author" content="Fangzhou Yu">
-  <meta name="dcterms.date" content="2026-11-30">
   <title>Identification and Inference with Machine-Learned Instruments</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1408,7 +1407,7 @@ Fangzhou Yu
     </div>
 </div>
 
-  <p class="date">30 November 2026</p>
+  <p class="date">AE² Conference</p>
 </section>
 <section id="motivation" class="slide level2">
 <h2>From 2SLS to machine-learned instruments</h2>
@@ -1832,7 +1831,13 @@ T_N\xrightarrow{d}\mathcal N(0,1) &amp; \text{if }\sqrt N(\beta_N^*-\beta_0)\xri
 </section>
 <section id="application-estimates" class="slide level2">
 <h2>Application</h2>
-<p><span class="citation" data-cites="angrist1991does">Angrist and Krueger (<a href="#/references">1991</a>)</span>: 1980 Census, men born 1930–39, <span class="math inline">\(N=329{,}509\)</span>; 186 raw instrument columns; five-fold cross-fitting.</p>
+<ul>
+<li><strong>Data:</strong> <span class="citation" data-cites="angrist1991does">Angrist and Krueger (<a href="#/references">1991</a>)</span>, 1980 Census, men born 1930–39, <span class="math inline">\(N=329{,}509\)</span></li>
+<li><strong>Outcome <span class="math inline">\(Y\)</span>, treatment <span class="math inline">\(X\)</span>:</strong> log weekly wage, years of schooling</li>
+<li><strong>Instruments <span class="math inline">\(Z\)</span>:</strong> quarter of birth interacted with year and state of birth, 186 columns</li>
+<li><strong>Controls <span class="math inline">\(W\)</span>:</strong> year and state of birth, race, marital status, SMSA residence</li>
+<li><strong>Estimation:</strong> 4 learners, five-fold cross-fitting</li>
+</ul>
 <table class="app-report" data-quarto-disable-processing="true">
 <thead>
 <tr class="groups">
