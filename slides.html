@@ -832,6 +832,9 @@ letter-spacing: .1em; text-transform: uppercase; color: #5f7174;
 .reveal #ccm > ul > li { margin-bottom: .1em; }
 .reveal #ccm .gap-columns > .column { display: flex; }
 .reveal #ccm .gap-columns .assumption { flex: 1; margin-top: 22px !important; }
+
+.reveal #ccm .gap-columns > .column:first-child { flex-basis: calc(54% - 16px); }
+.reveal #ccm .gap-columns > .column:last-child { flex-basis: calc(46% - 16px); }
 .reveal #late > p:first-of-type { margin-bottom: 0; }
 .reveal #late svg.late-margins { margin-top: 4px; }
 .reveal #late > ul { margin-top: .1em; }
@@ -1529,12 +1532,19 @@ Fangzhou Yu
 <section id="preview" class="slide level2">
 <h2>This paper</h2>
 <ul>
-<li><strong>Theorem 1, identification:</strong> any signal’s IV coefficient is a signal-weighted ATE (SWATE), convex under a sign condition</li>
-<li><strong>Theorem 2, moving target:</strong> naive DML is <span class="math inline">\(\sqrt N\)</span>-normal around the learner’s own SWATE</li>
-<li><strong>Theorem 3, fixed target:</strong> the correlated-random-coefficient (CRC) score retains Neyman orthogonality in all nuisances</li>
+<li><strong>Theorem 1, identification:</strong> any signal’s IV coefficient is a signal-weighted ATE (SWATE),
+<ul>
+<li>convex under a sign condition</li>
+<li>microfounded by vector monotonicity and positive association</li>
+</ul></li>
+<li><strong>Theorem 2, drifting target:</strong> naive DML is <span class="math inline">\(\sqrt N\)</span>-normal around the learner’s own SWATE
+<ul>
+<li>Non-orthogonality of the naive score is not necessarily a problem</li>
+</ul></li>
+<li><strong>Theorem 3, fixed target:</strong> the correlated-random-coefficient (CRC) score retains Neyman orthogonality</li>
 <li><strong>Tools:</strong>
 <ul>
-<li>Hausman-type test for detecting drift</li>
+<li>Hausman-type test for fixed and drifting targets</li>
 <li>AR-type CI for weak residual signal</li>
 </ul></li>
 </ul>
@@ -1564,7 +1574,7 @@ Fangzhou Yu
 <p><a href="#/sithole-comparison" class="nav-btn">Comparison</a></p>
 </section>
 <section id="swate" class="slide level2">
-<h2>Identification: signal-weighted ATE</h2>
+<h2>Signal-weighted ATE</h2>
 <p><strong>Correlated random coefficients (CRC)</strong> <span class="citation" data-cites="wooldridge1997two heckman2005structural">(<a href="#/references">Wooldridge 1997</a>; <a href="#/references">Heckman and Vytlacil 2005</a>)</span>: <span class="math inline">\(Y=Y(0)+X\Delta\)</span>, treatment choice may depend on <span class="math inline">\(\Delta\)</span></p>
 <div class="theorem">
 <div class="theorem-title">
@@ -1600,7 +1610,7 @@ Fangzhou Yu
 <div class="column">
 <div class="assumption">
 <div class="theorem-title">
-<p>Assumption 5 <em>(Vector monotonicity, VM)</em></p>
+<p>Assumption 5 <em>(Vector monotonicity, VM; <span class="citation" data-cites="goff2024vector">Goff (<a href="#/references">2024</a>)</span>)</em></p>
 </div>
 <p>Almost surely, <span class="math inline">\(z\mapsto\chi(z,W,R)\)</span> is nondecreasing in each coordinate.</p>
 </div>
