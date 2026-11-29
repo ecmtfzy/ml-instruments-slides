@@ -1689,13 +1689,39 @@ Fangzhou Yu
 </div>
 <p><a href="#/pa-exclusive" class="nav-btn">CCM without PA</a></p>
 </section>
+<section id="rates" class="slide level2">
+<h2>Rate conditions</h2>
+<p>Cross-fitting: <span class="math inline">\(\widehat\eta_k\)</span> is fitted without fold <span class="math inline">\(k\)</span>, for <span class="math inline">\(\eta=(l_Y,m_X,q_Y,g_X)\)</span> with <span class="math inline">\(q_Y=\E[Y\mid Z,W]\)</span>.<br>
+Fold <span class="math inline">\(k\)</span>’s errors: <span class="math inline">\(\rho_{j,k}=\|\widehat\eta_{j,k}-\eta_{0,j}\|_2\)</span> for each nuisance <span class="math inline">\(j\)</span>.</p>
+<div class="assumption">
+<div class="theorem-title">
+<p>Assumption 7 <em>(Boundedness and moments)</em></p>
+</div>
+<p><span class="math inline">\(\E[Y^4+X^4]&lt;\infty\)</span>, <span class="math inline">\(\E[\Delta^2+X^2\Delta^2]&lt;\infty\)</span>; true and fitted nuisances bounded by a common <span class="math inline">\(\bar C\)</span>.</p>
+</div>
+<div class="assumption">
+<div class="theorem-title">
+<p>Assumption 8 <em>(Product rate conditions)</em></p>
+</div>
+<p><span class="math display">\[\begin{aligned}
+\text{(i)}&amp;\quad\max_{j,k}\rho_{j,k}=o_p(1),\\[2pt]
+\text{(ii)}&amp;\quad\max_k\big(\rho_{m,k}^2+\rho_{g,k}^2\big)=o_p(N^{-1/2}),\quad
+\max_k(\rho_{l,k}+\rho_{q,k})(\rho_{m,k}+\rho_{g,k})=o_p(N^{-1/2}).
+\end{aligned}\]</span></p>
+</div>
+<ul>
+<li>Implied by all four nuisances at <span class="math inline">\(o_p(N^{-1/4})\)</span>, attainable by common machine learners</li>
+<li><span class="math inline">\(\widehat m,\widehat g\)</span> need <span class="math inline">\(o_p(N^{-1/4})\)</span>, and faster <span class="math inline">\(\widehat m,\widehat g\)</span> allow slower <span class="math inline">\(\widehat l,\widehat q\)</span></li>
+<li>Naive DML fits no <span class="math inline">\(\widehat q\)</span> (set <span class="math inline">\(\rho_{q,k}=0\)</span>); <span class="math inline">\(q_Y\)</span> enters only with the CRC score</li>
+</ul>
+</section>
 <section id="moving-target" class="slide level2">
 <h2>Naive DML targets the learner’s own SWATE</h2>
 <div class="theorem">
 <div class="theorem-title">
 <p>Theorem 2<span class="theorem-part">(iii–iv)</span> <em>(Inference for a drifting target)</em></p>
 </div>
-<p>Under Assumptions 1–2 and standard rate conditions, with <span class="math inline">\(\E[U^2V^2]&gt;0\)</span>, <span class="math display">\[\begin{aligned}
+<p>Under Assumptions 1–2 and 7–8, with <span class="math inline">\(\E[U^2V^2]&gt;0\)</span>, <span class="math display">\[\begin{aligned}
 \beta_N^*&amp;=\textstyle\sum_k w_k\,\beta_{IV}(\widehat g_k)+o_p(N^{-1/2}),\\
 \sqrt N\big(\widehat\beta_{\mathrm{naive}}-\beta_N^*\big)&amp;\xrightarrow{d}\mathcal N\big(0,\sigma_{\mathrm{nv}}^2\big),\qquad \sigma_{\mathrm{nv}}^2=\E[U^2V^2]/J_0^2.
 \end{aligned}\]</span></p>
@@ -1705,7 +1731,7 @@ Fangzhou Yu
 =\underbracket{\widehat\beta_{\mathrm{naive}}-\beta_N^*}_{\class{teal}{\text{sampling noise: }O_p(N^{-1/2})}}
 +\underbracket{\beta_N^*-\beta_0}_{\class{alert}{\text{target drift: }o_p(1)}}\]</span></p>
 <p><span class="alert">Invalid interval for <span class="math inline">\(\beta_0\)</span> (Corollary 2)</span></p>
-<p><a href="#/rates" class="nav-btn">Rate conditions</a> <a href="#/fold-target" class="nav-btn">Exact fold target</a> <a href="#/drift-proof" class="nav-btn">Proof sketch</a></p>
+<p><a href="#/fold-target" class="nav-btn">Exact fold target</a> <a href="#/drift-proof" class="nav-btn">Proof sketch</a></p>
 </section>
 <section id="crc-score" class="slide level2">
 <h2>CRC score</h2>
@@ -1742,7 +1768,7 @@ Fangzhou Yu
 <div class="theorem-title">
 <p>Theorem 3<span class="theorem-part">(ii–iii)</span> <em>(Fixed-target inference and efficiency)</em></p>
 </div>
-<p>Under Assumptions 1–2 and standard rate conditions, with <span class="math inline">\(\Omega_0&gt;0\)</span> for the interval, the <strong>cross-fitted</strong> <span class="math inline">\(\widehat\beta_{\mathrm{CRC}}\)</span> satisfies <span class="math display">\[\sqrt N(\widehat\beta_{\mathrm{CRC}}-\beta_0)
+<p>Under Assumptions 1–2 and 7–8, with <span class="math inline">\(\Omega_0&gt;0\)</span> for the interval, the <strong>cross-fitted</strong> <span class="math inline">\(\widehat\beta_{\mathrm{CRC}}\)</span> satisfies <span class="math display">\[\sqrt N(\widehat\beta_{\mathrm{CRC}}-\beta_0)
 \xrightarrow{d}\mathcal N(0,J_0^{-2}\Omega_0),\qquad
 \Omega_0=\E[\psi_{\mathrm{CRC}}^2].\]</span></p>
 </div>
@@ -1750,7 +1776,7 @@ Fangzhou Yu
 <li><span class="math inline">\(J_0^{-1}\psi_{\mathrm{CRC}}\)</span> is the efficient influence function for <span class="math inline">\(\beta_0\)</span></li>
 <li>If <span class="math inline">\(\mathcal H=0\)</span>, naive and CRC scores coincide</li>
 </ul>
-<p><a href="#/rates" class="nav-btn">Rate conditions</a> <a href="#/efficiency" class="nav-btn">Efficiency</a> <a href="#/crc-proof" class="nav-btn">Proof sketch</a></p>
+<p><a href="#/efficiency" class="nav-btn">Efficiency</a> <a href="#/crc-proof" class="nav-btn">Proof sketch</a></p>
 </section>
 <section id="simulation" class="slide level2 figure-slide">
 <h2>Simulation</h2>
@@ -1760,7 +1786,7 @@ Fangzhou Yu
 </section>
 <section id="alignment" class="slide level2">
 <h2>Hausman-type alignment diagnostic</h2>
-<p>Is the naive target’s drift from <span class="math inline">\(\beta_0\)</span> more than noise? Compare the naive and CRC estimates:</p>
+<p>Compare the naive and CRC estimates:</p>
 <div class="definition">
 <div class="theorem-title">
 <p>Definition <em>(Alignment statistic)</em></p>
@@ -1848,7 +1874,7 @@ T_N\xrightarrow{d}\mathcal N(0,1) &amp; \text{if }\sqrt N(\beta_N^*-\beta_0)\xri
 <ul>
 <li><strong>Link:</strong> <a href="#/h-equivalence">equivalence proof</a>, <a href="#/h-decomposition">sources of <span class="math inline">\(\mathcal H\)</span></a>, <a href="#/harmless-errors">harmless errors</a></li>
 <li><strong>Identification:</strong> <a href="#/swate-proof">Theorem 1 proof</a>, <a href="#/ccm-primitives">reading VM and PA</a>, <a href="#/pa-exclusive">when PA fails</a></li>
-<li><strong>Drift:</strong> <a href="#/rates">rate conditions</a>, <a href="#/fold-target">fold target</a>, <a href="#/drift-size">drift size</a>, <a href="#/remainder">remainder</a>, <a href="#/drift-proof">Theorem 2 sketch</a></li>
+<li><strong>Drift:</strong> <a href="#/fold-target">fold target</a>, <a href="#/drift-size">drift size</a>, <a href="#/remainder">remainder</a>, <a href="#/drift-proof">Theorem 2 sketch</a></li>
 <li><strong>CRC:</strong> <a href="#/crc-proof">Theorem 3 sketch</a>, <a href="#/efficiency">efficiency</a>, <a href="#/se-channel">SE channel</a>, <a href="#/diagnostic-details">diagnostic</a>, <a href="#/weak-signal">weak signal</a></li>
 <li><strong>Context:</strong> <a href="#/sim-design">simulation designs</a>, <a href="#/sithole-comparison">Sithole (2026)</a>, <a href="#/references">references</a></li>
 </ul>
@@ -1950,32 +1976,6 @@ T_N\xrightarrow{d}\mathcal N(0,1) &amp; \text{if }\sqrt N(\beta_N^*-\beta_0)\xri
 <li>Averaging over <span class="math inline">\(W\mid\Delta=\delta\)</span> gives CCM; Proposition 2 then gives margin-LATE weights</li>
 </ul>
 <p><a href="#/ccm" class="back-btn">Back to CCM</a> <a href="#/late" class="back-btn">Back to LATEs</a></p>
-</section>
-<section id="rates" class="slide level2" data-visibility="uncounted">
-<h2>Rate conditions</h2>
-<p>Fold <span class="math inline">\(k\)</span>’s errors: <span class="math inline">\(\rho_{j,k}=\|\widehat\eta_{j,k}-\eta_{0,j}\|_2\)</span> for the four nuisances <span class="math inline">\(\eta=(l_Y,m_X,q_Y,g_X)\)</span>.</p>
-<div class="assumption">
-<div class="theorem-title">
-<p>Assumption 7 <em>(Boundedness and moments)</em></p>
-</div>
-<p><span class="math inline">\(\E[Y^4+X^4]&lt;\infty\)</span>, <span class="math inline">\(\E[\Delta^2+X^2\Delta^2]&lt;\infty\)</span>; true and fitted nuisances bounded by a common <span class="math inline">\(\bar C\)</span>.</p>
-</div>
-<div class="assumption">
-<div class="theorem-title">
-<p>Assumption 8 <em>(Product rate conditions)</em></p>
-</div>
-<p><span class="math display">\[\begin{aligned}
-\text{(i)}&amp;\quad\max_{j,k}\rho_{j,k}=o_p(1),\\[2pt]
-\text{(ii)}&amp;\quad\max_k\big(\rho_{m,k}^2+\rho_{g,k}^2\big)=o_p(N^{-1/2}),\quad
-\max_k(\rho_{l,k}+\rho_{q,k})(\rho_{m,k}+\rho_{g,k})=o_p(N^{-1/2}).
-\end{aligned}\]</span></p>
-</div>
-<ul>
-<li>Implied by all four nuisances at <span class="math inline">\(o_p(N^{-1/4})\)</span>, attainable by common machine learners</li>
-<li><span class="math inline">\(\widehat m,\widehat g\)</span> need <span class="math inline">\(o_p(N^{-1/4})\)</span>, and faster <span class="math inline">\(\widehat m,\widehat g\)</span> allow slower <span class="math inline">\(\widehat l,\widehat q\)</span></li>
-<li>Naive DML (Theorem 2) fits no <span class="math inline">\(\widehat q\)</span>: set <span class="math inline">\(\rho_{q,k}=0\)</span></li>
-</ul>
-<p><a href="#/moving-target" class="back-btn">Back to Theorem 2</a> <a href="#/guarantee" class="back-btn">Back to Theorem 3</a></p>
 </section>
 <section id="fold-target" class="slide level2" data-visibility="uncounted">
 <h2>The exact fold-weighted target</h2>
